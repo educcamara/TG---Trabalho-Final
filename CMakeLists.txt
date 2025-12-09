@@ -17,7 +17,7 @@ add_library(core
     src/graph.cpp
     src/laplacian.cpp
     src/linearalgebra.cpp
-    src/types.cpp
+    src/partition.cpp
 )
 
 target_include_directories(core PUBLIC
