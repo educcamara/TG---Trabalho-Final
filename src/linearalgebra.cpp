@@ -26,11 +26,7 @@ static Matrix fromEigen(const Eigen::MatrixXd &mat) {
     return A;
 }
 
-/**
- * Função para decomposição espectral de uma matriz simétrica.
- * 
- * @return Par contendo o vetor de autovalores e a matriz de autovetores.
- */
+
 std::pair<Vector, Matrix> eigenDecomposition(const Matrix &A) {
     Eigen::MatrixXd M = toEigen(A);
 
