@@ -4,9 +4,12 @@
 #include "partition.hpp"
 #include <iostream>
 
+/** Imprime uma matriz */
 void printMatrix(const Matrix &M, const std::string &title);
+/** Extrai a matriz de adjacência de um subgrafo definido pelos vértices fornecidos */
 Matrix extractSubgraphAdjacency(const Graph &g,
                                 const std::vector<int> &vertices);
+/** Imprime autovalores e autovetores */
 void printEigenData(const Vector &evals, const Matrix &evecs);
 
 int main() {
@@ -75,8 +78,8 @@ Matrix extractSubgraphAdjacency(const Graph &g,
 
 void printEigenData(const Vector &evals, const Matrix &evecs) {
     std::cout << "\n\033[36mAutovalores:\033[0m\n";
-    for (double λ : evals)
-        std::cout << "\033[32m" << λ << " \033[0m";
+    for (double lambda : evals)
+        std::cout << "\033[32m" << lambda << " \033[0m";
     std::cout << "\n";
 
     std::cout << "\n\033[36mAutovetores (colunas):\033[0m\n";
