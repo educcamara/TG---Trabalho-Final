@@ -18,11 +18,11 @@ int main() {
     g.addEdge(4, 5);
 
     // matriz de adjacência
-    printMatrix(g.adj, "Adjacency Matrix");
+    printMatrix(g.adj, "\033[36mMatriz de Adjacência\033[0m");
 
     // laplaciana
     Matrix L = laplacian(g);
-    printMatrix(L, "Laplacian Matrix");
+    printMatrix(L, "\033[36mMatriz Laplaciana\033[0m");
 
     // autovalores e autovetores
     auto [evals, evecs] = eigenDecomposition(L);
@@ -31,21 +31,23 @@ int main() {
     // bisseção espectral
     auto result = spectralBisect(g);
 
-    std::cout << "\nConductance: " << result.contundance << "\n";
+    std::cout << "\n\033[35mCondutância:\033[0m "
+              << "\033[32m" << result.contundance << "\033[0m\n";
 
-    std::cout << "\nGroup A: ";
+    std::cout << "\n\033[33mGrupo A:\033[0m ";
     for (int v : result.groupA)
-        std::cout << v << " ";
-    std::cout << "\nGroup B: ";
+        std::cout << "\033[32m" << v << " \033[0m";
+
+    std::cout << "\n\033[33mGrupo B:\033[0m ";
     for (int v : result.groupB)
-        std::cout << v << " ";
+        std::cout << "\033[32m" << v << " \033[0m";
 
     // subgrafos
     Matrix subA = extractSubgraphAdjacency(g, result.groupA);
     Matrix subB = extractSubgraphAdjacency(g, result.groupB);
 
-    printMatrix(subA, "Matriz de Adjacência — Subgrafo A");
-    printMatrix(subB, "Matriz de Adjacência — Subgrafo B");
+    printMatrix(subA, "\033[36mMatriz de Adjacência — Subgrafo A\033[0m");
+    printMatrix(subB, "\033[36mMatriz de Adjacência — Subgrafo B\033[0m");
 
     return 0;
 }
@@ -54,15 +56,13 @@ void printMatrix(const Matrix &M, const std::string &title) {
     std::cout << "\n" << title << ":\n";
     for (const auto &row : M) {
         for (double x : row)
-            std::cout << x << " ";
+            std::cout << "\033[32m" << x << " \033[0m";
         std::cout << "\n";
     }
 }
 
-Matrix extractSubgraphAdjacency(
-	const Graph &g,
-	const std::vector<int> &vertices
-) {
+Matrix extractSubgraphAdjacency(const Graph &g,
+                                const std::vector<int> &vertices) {
     int k = vertices.size();
     Matrix sub(k, Vector(k, 0.0));
 
@@ -74,16 +74,15 @@ Matrix extractSubgraphAdjacency(
 }
 
 void printEigenData(const Vector &evals, const Matrix &evecs) {
-    std::cout << "\n=== Eigenvalues ===\n";
+    std::cout << "\n\033[36mAutovalores:\033[0m\n";
     for (double λ : evals)
-        std::cout << λ << " ";
+        std::cout << "\033[32m" << λ << " \033[0m";
     std::cout << "\n";
 
-    std::cout << "\n=== Eigenvectors (columns) ===\n";
+    std::cout << "\n\033[36mAutovetores (colunas):\033[0m\n";
     for (int i = 0; i < evecs.size(); i++) {
-        for (int j = 0; j < evecs[i].size(); j++) {
-            std::cout << evecs[i][j] << " ";
-        }
+        for (int j = 0; j < evecs[i].size(); j++)
+            std::cout << "\033[32m" << evecs[i][j] << " \033[0m";
         std::cout << "\n";
     }
 }
